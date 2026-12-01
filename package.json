@@ -1,0 +1,48 @@
+{
+  "name": "employee-management-backend",
+  "version": "1.0.0",
+  "description": "Enterprise-grade Employee Management System - Backend API",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node --watch server.js",
+    "dev:windows": "set NODE_ENV=development&& node --watch server.js",
+    "lint": "eslint src/",
+    "test": "node scripts/test-with-replica-set.mjs",
+    "test:replset": "node scripts/test-with-replica-set.mjs",
+    "db:start": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-replica-set.ps1",
+    "db:copy": "node scripts/copy-database.mjs",
+    "seed:compliance": "node scripts/seed-compliance-rules.js",
+    "migrate": "node scripts/migrate.js",
+    "migrate:dry-run": "node scripts/migrate.js --dry-run"
+  },
+  "keywords": [
+    "employee",
+    "management",
+    "enterprise",
+    "api",
+    "rest"
+  ],
+  "author": "Sarthak Kadam",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-async-errors": "^3.1.1",
+    "express-rate-limit": "^8.5.2",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.0",
+    "mongoose": "^7.5.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.54.0",
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
